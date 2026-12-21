@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>洄纹手镯 · 隐藏滑铰 | 纹间</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#fcfbf8;color:#252624;max-width:1640px;padding:2.4vw 4vw 5vw;font:15px/1.76 "Segoe UI","Microsoft YaHei",sans-serif}header,nav,.info,.meta{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{padding-bottom:13px;border-bottom:1px solid}header strong{font:500 24px serif}small,header span{font:11px/1.6 Arial,sans-serif;letter-spacing:.14em;color:#625f56}main{display:grid;grid-template-columns:1.82fr 1fr;align-items:center;gap:5vw;padding:2vw 0 3vw}section,article{min-width:0}
+#stage{position:relative;height:clamp(445px,62vh,850px);background:radial-gradient(#f9f9f7,#e7e6e1)}canvas,#still{width:100%;height:100%;object-fit:contain;touch-action:none;cursor:grab;position:absolute;inset:0}canvas:active{cursor:grabbing}
+.info{position:absolute;left:18px;right:18px;bottom:10px;color:#53514c;font-size:12px;pointer-events:none}nav,.meta{flex-wrap:wrap;justify-content:flex-start;margin-top:12px;gap:6px 16px}
+button,a{font:inherit;color:inherit;font-size:13px;text-underline-offset:4px}button{padding:6px 0;border:0;background:none;cursor:pointer;border-bottom:1px solid transparent}button[aria-pressed=true],button:hover{border-bottom-color:#756b57;color:#885a27}
+#play{background:#242725;color:white;min-width:96px;padding:8px}input{min-width:100px;flex:1;accent-color:#695338;cursor:ew-resize}
+h1{font:400 clamp(32px,3vw,54px) "Songti SC",SimSun,serif;letter-spacing:.08em;margin:14px 0 18px}h2{font-size:20px;font-weight:500;margin:0 0 16px}
+p{margin:12px 0;color:#484741}dl{font-size:14px;display:grid;grid-template-columns:33% 1fr}dt,dd{margin:0;padding:10px 0;border-bottom:1px solid #d7d5ce}dt,.fine{color:#66645e}dd,output{font-variant-numeric:tabular-nums}.fine{font-size:13px}
+figure{margin:0}figure img{display:block;width:100%}figcaption{padding-top:8px;font-size:13px;color:#605f5a}.pair,.method{display:grid;grid-template-columns:1fr 1fr;gap:18px}.method{margin:34px 0;padding:28px 0;border-block:1px solid #ccc;gap:5vw}.method img{width:100%}
+@media(max-width:820px){main,.method{grid-template-columns:1fr}main{padding:4vw 0}#stage{height:clamp(310px,85vw,510px)}body{padding-top:16px}nav{gap:6px 12px}nav:first-of-type{display:grid;grid-template-columns:repeat(4,1fr)}nav:first-of-type input{grid-column:2/-1}header span{font-size:10px}.pair{gap:8px}figcaption{font-size:12px}}
+
+.embed body{padding:0;height:100dvh;background:#f5f5f3}
+.embed header,.embed article,.embed .pair,.embed .method,.embed [data-step]{display:none}
+.embed main{display:block;height:100%;padding:0}
+.embed section{display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:0 10px 9px}
+.embed #stage{flex:1;height:auto;background:none;min-height:130px}
+.embed nav{display:flex;gap:4px 14px;justify-content:center;margin:4px 0}
+.embed nav:first-of-type{width:min(92%,360px);margin:4px auto}
+.embed button{font-size:12px;padding:4px 0}
+.embed #play{padding:5px;min-width:74px}
+.embed .info{bottom:0;font-size:11px}
+.embed.dark body{color:#f1f0ec;background:#20201e}.embed.dark .info{color:#bbb}
+.embed.dark button[aria-pressed=true]{color:#ecc58c}
+</style>
+<script>if(self!==top)document.documentElement.classList.add('embed');addEventListener('message',e=>{if(e.source===parent&&e.data?.theme)document.documentElement.classList.toggle('dark',e.data.theme==='dark')})</script>
+<header><strong>纹间</strong><span>04　/　REACTION–DIFFUSION</span></header>
+<main><section>
+<div id="stage"><img id="still" alt="洄纹手镯闭合效果" src="Bangle-studio.png?v=48"><canvas id="view" aria-label="手镯装配模型，拖动旋转，滚轮或双指缩放"></canvas>
+<div class="info"><span id="phase">载入模型</span><output id="measure"></output></div></div>
+<nav aria-label="手镯查看与开合"><button id="play">打开手镯</button><input id="progress" type="range" min="0" max="1000" value="0" aria-label="开合进度"><button data-step="0">闭合</button><button data-step="395">卸扣</button><button data-step="590">滑出</button><button data-step="1000">展开</button></nav>
+<nav aria-label="查看角度"><button data-view="all" aria-pressed="true">全貌</button><button data-view="face">正面</button><button data-view="top">俯视</button><button data-view="pivot">滑铰特写</button><button data-view="lock">螺扣特写</button><button id="ghost" aria-pressed="false">透视后壳</button><button id="spin" aria-pressed="false">自动旋转</button></nav>
+</section><article>
+<small>TIDAL　/　SLIDING HINGE</small><h1>洄纹手镯</h1>
+<p>两道金线穿过三列孔隙，在腕侧渐隐。暗轴与扣舌收在椭圆镯壁内，螺丝从窄边装入。</p>
+<dl><dt>内圈</dt><dd>58 × 48 mm　椭圆试戴样</dd><dt>轴向外廓</dt><dd>17.04 mm</dd><dt>925 银估重</dt><dd>27.60 g　含五个零件</dd><dt>开合</dt><dd>滑出 3 mm 后翻开 40°</dd></dl>
+<p>从窄边旋下螺丝，平行拉开两片，待暗轴滑至槽端，再翻开正面。合拢时沿原路推回，最后锁入螺丝。</p>
+<p class="fine">拖动模型可旋转。选择「滑铰特写」和「透视后壳」，拖动进度条查看轴销。螺丝卸下后悬置展示，实物需要另行收好。</p>
+<p class="fine">结构试样 · 局部金色为表面处理示意。尺寸、夹肤风险、螺丝防松与铰链耐久性待实物验证。</p></article></main>
+<div class="pair"><figure><img alt="闭合渲染" src="Bangle-studio.png?v=48"><figcaption>01　合拢　/　外侧分缝</figcaption></figure><figure><img alt="展开渲染" src="open-studio.png?v=48"><figcaption>02　展开　/　内藏转舌</figcaption></figure></div>
+<div class="method"><article><h2>从浓度场到镂空</h2><img alt="反应扩散场与展开孔形" src="field.png"><p class="fine">上图为 Gray–Scott 双组分场第 360 步的局部浓度。下图用各区的加权重心、宽度和倾斜度控制孔形，再按腕面曲率调整疏密，给边框和两端的机构留足空间。</p></article>
+<article><h2>结构与制作</h2><p>轴销装在前片转舌上，两端沿后壳内的导槽移动。另一端的扣舌插入侧袋，由一枚一字槽螺丝锁住。两端的开口都朝向分缝。</p><p>先用放大样检查内槽，再按手腕试配。金属件需精加工导槽、铰孔、攻丝和去毛刺，验证滑动后再封装轴孔。细牙和轴销应单独制作。</p>
+<div class="meta"><a href="https://www.ganoksin.com/article/all-about-hidden-hinges/">暗铰原理</a><a href="https://www.stuller.com/benchjeweler/resources/bencharticles/view/building-a-bracelet-hinge/">手镯铰链制作</a><a href="https://www.ganoksin.com/article/hinge-pin-installation-options/">装轴工艺</a><a href="https://www.youtube.com/watch?v=Uoj6rlUkj5U">单螺丝开合参考</a></div>
+</article></div>
+<script src="../../vendor/three-0.180.0.min.js"></script><script src="meshes.js?v=48"></script><script src="display.js?v=48"></script></html>

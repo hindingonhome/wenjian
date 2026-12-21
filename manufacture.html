@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>数字制造 · 纹间</title>
+  <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg?v=24#tab">
+  <link rel="stylesheet" href="styles/monograph.css?v=36">
+  <link rel="stylesheet" href="styles/manufacture.css?v=3">
+  <script>try{if(localStorage.getItem('growth-atlas-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+  <script defer src="assets/brand-mark.js?v=24"></script>
+  <script defer src="assets/research-data.js?v=28"></script>
+  <script defer src="assets/editions/catalog.js?v=46"></script>
+  <script defer src="assets/editions/atelier/data.js?v=46"></script>
+  <script defer src="assets/editions/atelier/mountain-data.js"></script>
+  <script defer src="assets/series-title.js?v=1"></script>
+  <script defer src="assets/jewelry-library.js?v=48"></script>
+  <script defer src="assets/manufacture.js?v=46"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html"><img data-woven src="assets/brand-mark.svg?v=24" width="36" alt="">纹间</a>
+  <nav aria-label="网站导航"><a id="home" href="index.html#print-studies">首饰作品</a><b aria-current="page">数字制造</b><a id="archive" href="archive.html">实验档案</a><a class="paper" href="references.html">文献来源</a></nav>
+  <button id="theme" type="button" aria-label="切换深浅色">◐</button>
+</header>
+<main>
+  <div class="heading">
+    <div><small>03　/　DIGITAL FABRICATION</small><h1>数字制造</h1></div>
+    <p>按款式与尺码下载模型或 A1 切片。重量按 925 银估算，点击作品名可查看三维模型。</p>
+  </div>
+  <div class="tools">
+    <label>生长系统<select id="choose"><option value="">全部系统</option></select></label>
+    <span id="total" role="status"></span>
+    <details><summary>打样说明</summary>
+      <p>STL 以毫米为单位。3MF 按 Bambu Lab A1、0.4 mm 喷嘴、PLA 和 0.12 mm 层高准备。请核对切片中的设备、支撑和材料设置后再试印。</p>
+      <p>银重按模型体积和 10.36 g/cm³ 估算，另配的链、扣、镀层和加工损耗未计入。金属制作前需实测壁厚、配合间隙、强度和佩戴舒适度。</p>
+    </details>
+  </div>
+  <div id="sheets"></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,4 @@
+纹间 V2.0 网页预览版 · 第三方声明
+源泉圆体 GenSen Rounded 与 Noto Sans SC 采用 SIL OFL 1.1，许可及来源见 assets/fonts/。
+Three.js 采用 MIT 许可，见 assets/vendor/THREE-LICENSE.txt 和 assets/tidal-celadon/THREE-LICENSE.txt。
+算法与延伸研究见文献来源页。论文原文权利归各自权利人。项目专有许可不限制独立第三方许可授予的权利。

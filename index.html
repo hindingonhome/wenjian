@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="application-name" content="纹间">
+  <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg?v=24#tab">
+  <script defer src="assets/brand-mark.js?v=24"></script>
+  <title>纹间 · WenJian</title>
+  <link rel="stylesheet" href="styles/atlas.css">
+  <link rel="stylesheet" href="styles/glass.css">
+  <link rel="stylesheet" href="styles/product.css?v=15">
+  <script src="assets/fern-network.js?v=26"></script>
+  <script src="assets/fern-dla.js?v=26"></script>
+  <script src="assets/morphology.js?v=26"></script>
+  <script src="assets/cellular-studies.js?v=23"></script>
+  <script src="assets/drawings.js?v=28"></script>
+  <script src="assets/research-data.js?v=28"></script>
+  <script src="assets/series-title.js?v=1"></script>
+  <script src="assets/editions/catalog.js?v=46"></script>
+  <script src="assets/editions/atelier/data.js?v=46"></script>
+  <script src="assets/editions/atelier/mountain-data.js?v=28"></script>
+  <script src="assets/relief.js?v=28"></script>
+<link rel="stylesheet" href="styles/collection.css"><link rel="stylesheet" href="styles/studio.css?v=48"><link rel="stylesheet" href="styles/monograph.css?v=37"><link rel="stylesheet" href="styles/families.css?v=39">
+  <link rel="stylesheet" href="styles/wearing.css?v=7"></head>
+<body>
+  <header id="site-header" class="site-header" title="点击空白区域返回顶部"><div class="shell topbar" id="topbar-inner">
+    <a class="brand" href="#top" aria-label="纹间首页"><span class="brand-mark" aria-hidden="true"><img data-woven src="assets/brand-mark.svg?v=24" width="43" alt=""></span><span>纹间 <small>WENJIAN</small></span></a>
+    <div class="header-tools"><nav class="nav" aria-label="主要导航"><details id="algorithm-menu" class="algorithm-menu"><summary id="algorithm-menu-trigger" aria-controls="algorithm-menu-panel"><span>生长机制</span><strong id="nav-algorithm-name">空间殖民算法</strong></summary><div id="algorithm-menu-panel" class="algorithm-menu-panel"><div class="algorithm-menu-inner"><div class="menu-heading"><span>选择生长机制</span><span>11 项研究</span></div><div id="algorithm-menu-grid" class="algorithm-menu-grid"></div></div></div></details><a href="#print-studies" id="jewel-nav">首饰<span>作品</span></a><a id="wear-nav" href="#wearing">佩戴<span>效果</span></a><a id="make-nav" href="manufacture.html" aria-label="数字制造"><span>数字</span>制造</a><a id="archive-nav" href="archive.html"><span>实验</span>档案</a><a href="references.html" id="source-nav">文献<span>来源</span></a></nav><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换到深色主题" aria-pressed="false" title="切换到深色主题"><span class="theme-symbol" aria-hidden="true"></span></button></div>
+  </div></header>
+  <div id="algorithm-menu-scrim" class="algorithm-menu-scrim" hidden></div>
+  <main id="top" class="shell">
+
+    <section id="laboratory" aria-labelledby="lab-title">
+      <div class="workbench">
+        <aside id="history-drawer" class="history-rail scene-panel" aria-label="历史生成结果" hidden><div class="panel-heading"><h3>生成历史 <span id="history-count" class="history-count">0 / 5</span></h3><button type="button" data-close-panel="history-drawer">关闭</button></div><p class="history-sub">点击缩略图载入该版本</p><div id="history-list" class="history-list"><p class="history-empty">此算法暂无历史图</p></div></aside>
+        <div class="stage"><div class="study-heading"></div><div class="stage-top"><span><strong id="run-status">正在生长</strong></span><select id="study-select" class="study-select" aria-label="选择生长算法" hidden></select><div class="stage-tools"><button type="button" id="history-toggle" aria-controls="history-drawer" aria-expanded="false">历史<span hidden id="history-toggle-count"></span></button><button type="button" id="parameters-toggle" aria-controls="live-controls" aria-expanded="false">调节参数</button></div></div><div id="canvas-area" class="canvas-wrap"><canvas id="growth-canvas" width="900" height="600" aria-label="当前算法生长画布"></canvas></div><div class="canvas-actions"><div class="button-row"><button id="play-button" class="primary" type="button">暂停生长</button><button type="button" id="replay" title="按原种子从头播放" aria-label="从头重播">重播</button><button id="seed-button" title="换一个种子生成新形态" type="button">新形态</button><details class="action-menu"><summary>保存与导出</summary><div class="menu-panel"><button id="save-button" class="save-button" type="button">保存版本</button><button type="button" id="variant" disabled>实验模型 STL</button><button id="export-button" type="button">算法画布 PNG</button><button id="export-concept-copy" type="button">原版首饰 PNG</button></div></details></div></div><div class="section-head lab-head"><div><div class="eyebrow">生长原理</div><p id="lab-description" class="lab-description">在预设树冠空间放置吸引点，枝梢汇总附近点的方向后延伸，接近的点随之移除。点分布、作用距离和移除阈值会改变分枝结构。</p><div id="lab-materials" class="lab-materials" aria-label="当前算法研究材料"></div></div></div><div id="growth-stats" class="stage-bottom"><span id="stat-count-label">结构单元 <b id="stat-nodes">1</b></span><span id="stat-extra-label"><span id="stat-extra-title">剩余点 </span><b id="stat-points">0</b></span><span>随机种子 <b id="stat-seed">73</b></span></div></div>
+        <div id="live-controls" class="controls scene-panel" role="region" aria-label="调节生长参数" hidden><div><div class="eyebrow">Parameters</div><div class="panel-heading"><h3>调节生长条件</h3><button type="button" data-close-panel="live-controls">关闭</button></div><p class="control-intro">拖动滑块即以同一随机种子重算，可直接比较形态变化。</p></div>
+          <div class="control"><span class="control-top"><span id="density-label">吸引点密度</span><input id="count-value" class="parameter-number" type="number" min="1" max="100" step="1" value="55" data-range="point-count" aria-label="参数数值"></span><input id="point-count" type="range" min="1" max="100" step="1" value="55"></div>
+          <div class="control"><span class="control-top"><span id="spread-label">感应范围</span><input id="influence-value" class="parameter-number" type="number" min="1" max="100" step="1" value="55" data-range="influence" aria-label="参数数值"></span><input id="influence" type="range" min="1" max="100" step="1" value="55"></div>
+          <div class="control"><span class="control-top"><span id="detail-label">消除距离</span><input id="kill-value" class="parameter-number" type="number" min="1" max="100" step="1" value="55" data-range="kill" aria-label="参数数值"></span><input id="kill" type="range" min="1" max="100" step="1" value="55"></div>
+          <div class="control"><span class="control-top"><span id="speed-label">播放速度</span><input id="speed-value" class="parameter-number" type="number" min="1" max="8" step="1" value="3" data-range="speed" aria-label="参数数值"></span><input id="speed" type="range" min="1" max="8" step="1" value="3"></div>
+          <div class="panel-reset"><button id="step-button" type="button">单步推进</button><button id="reset-button" type="button">重置当前算法</button></div>
+          <div class="seed-row"><input id="seed-input" type="number" min="1" max="999999" value="73" aria-label="随机种子"><button id="apply-seed" type="button">应用种子</button></div>
+          <details class="parameter-evidence"><summary>研究依据与演示说明</summary><p class="control-foot">方法依据：<a id="current-source" href="https://diglib.eg.org/items/b5d756ee-0ab3-436e-a5cb-617d50df78fb" target="_blank" rel="noopener noreferrer">查看对应研究</a><br><span id="method-caveat">交互图为教育性机制转译。导出图片不含可打印三维网格。</span></p></details>
+        </div>
+      </div>
+    </section>
+    <section id="print-studies" class="print-studies" aria-labelledby="print-title">
+      <div class="section-head"><div><div class="eyebrow">02 / Jewelry</div><h2 id="print-title">算法与首饰</h2></div></div>
+      <div id="print-options" role="group" aria-label="选择首饰"></div>
+      <div id="work-focus" hidden>
+        <button type="button" class="focus-close">收起</button>
+          <article class="print-work" id="growth-card" hidden>
+            <iframe id="growth-frame" title="生长模型" allowfullscreen></iframe>
+            <div class="print-copy"><small></small><h3></h3><p></p><div class="print-links"><a>实验档案</a></div></div>
+          </article>
+      <article class="print-work" id="brooch-card"><iframe id="brooch-viewer" loading="lazy" src="assets/print-studies/vein/model.html?v=25" title="脉影胸针 · 可旋转三维模型"></iframe>
+        <div class="print-copy"><small>01 / 叶脉形成</small><h3>脉影胸针</h3>
+          <p>金色主脉穿过三片弯曲的叶子，侧脉交错分叉，细脉在留白处回接。转到背面，打开背针可查看铰座与旋扣的配合。</p>
+          <dl class="piece-specs" id="brooch-specs"></dl>
+          <div class="print-links"><a target="_blank" rel="noopener" href="assets/print-studies/vein/model.html?v=25">独立查看</a><a class="make-link" href="manufacture.html">制作文件</a></div>
+        </div>
+      </article>
+      <article class="print-work" id="edition-card" hidden>
+        <iframe id="edition-jewel" loading="lazy" title="首饰三维模型"></iframe>
+        <div class="print-copy">
+          <small id="piece-mechanism"></small><h3 id="piece-name"></h3>
+          <div id="sun-size" role="group" aria-label="逐光戒指尺码" hidden>
+            <button type="button" data-us="pair">双戒同看</button>
+            <button type="button" data-us="6">女款 · US 6</button>
+            <button type="button" data-us="9">男款 · US 9</button>
+          </div>
+          <p id="piece-detail"></p><dl class="piece-specs" id="piece-size"></dl>
+          <div class="print-links">
+            <a id="piece-large" target="_blank" rel="noopener">独立查看</a><a class="make-link" href="manufacture.html">制作文件</a>
+            <a id="atelier-photo" target="_blank" rel="noopener" hidden>细节渲染</a>
+            <a id="reef-flow" href="assets/editions/reef/04-反应扩散.html" target="_blank" rel="noopener" hidden>叠潮 · 反应扩散走势</a>
+            <a id="sun-source" href="assets/editions/sun-pair/03-逐光.html" target="_blank" rel="noopener" hidden>芽点与来光对照</a>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="wearing" class="print-studies" aria-labelledby="wear-title">
+      <div class="section-head"><div><div class="eyebrow">03 / On the body</div><h2 id="wear-title">佩戴效果</h2></div><p>佩戴与手稿为 AI 概念图，结构与尺寸以三维模型为准。</p></div>
+      <div class="family">
+        <div class="wear-rail">
+          <div id="wear-index" role="group" aria-label="按作品查看佩戴与手稿"></div>
+          <div id="wear-detail"></div>
+        </div>
+        <div class="wear-grid" id="wear-grid"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer shell"><span><strong>纹间</strong> · WenJian / V2.0 预览</span><span>研究出处见各条目 · 本地页面无需联网运行，打开外部论文链接需要网络</span></footer>
+  <div id="status-toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="assets/dynamics.js?v=23"></script>
+  <script id="growth-engine">
+    function mulberry32(seed){let a=seed>>>0;return function(){a+=0x6D2B79F5;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}}
+    function createColony(options={}){
+      const seed=(Number(options.seed)||73)>>>0, pointCount=Math.max(1,Math.floor(Number(options.pointCount)||650));
+      const rng=mulberry32(seed), root={x:450,y:558,parent:-1};
+      const points=[];
+      while(points.length<pointCount){
+        const angle=(rng()*2-1)*1.18, radius=Math.sqrt(0.002+rng()*0.998)*490;
+        const x=root.x+Math.sin(angle)*radius*0.77, y=root.y-Math.cos(angle)*radius;
+        if(x>45&&x<855&&y>34&&y<550)points.push({x,y});
+      }
+      return {seed,points,nodes:[root],step:7,influence:Math.max(1,Number(options.influence)||100),kill:Math.max(1,Number(options.kill)||15),iteration:0,running:true};
+    }
+    function advanceColony(state){
+      if(!state.running)return false;
+      const cell=state.influence, grid=new Map(), key=(x,y)=>x+','+y;
+      state.nodes.forEach((node,index)=>{const gx=Math.floor(node.x/cell),gy=Math.floor(node.y/cell),k=key(gx,gy);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(index)});
+      const sums=new Map(), limit=cell*cell;
+      for(const point of state.points){
+        const gx=Math.floor(point.x/cell),gy=Math.floor(point.y/cell);let closest=-1,best=limit;
+        for(let ox=-1;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){
+          const candidates=grid.get(key(gx+ox,gy+oy))||[];
+          for(const index of candidates){const node=state.nodes[index],dx=point.x-node.x,dy=point.y-node.y,d2=dx*dx+dy*dy;if(d2<best){best=d2;closest=index}}
+        }
+        if(closest>=0&&best>0.000001){const node=state.nodes[closest],distance=Math.sqrt(best),sum=sums.get(closest)||{x:0,y:0};sum.x+=(point.x-node.x)/distance;sum.y+=(point.y-node.y)/distance;sums.set(closest,sum)}
+      }
+      const added=[];state.rays=[];
+      for(const [parent,vector] of sums){const magnitude=Math.hypot(vector.x,vector.y);if(magnitude<1e-9)continue;const node=state.nodes[parent],next={x:node.x+state.step*vector.x/magnitude,y:node.y+state.step*vector.y/magnitude,parent};if(state.nodes.some(q=>(q.x-next.x)**2+(q.y-next.y)**2<3.5))continue;added.push(next);state.rays.push([next.x,next.y,next.x+vector.x/magnitude*14,next.y+vector.y/magnitude*14])}
+      if(!added.length){state.running=false;return false}
+      state.nodes.push(...added);
+      const kill2=state.kill*state.kill;
+      state.points=state.points.filter(point=>!added.some(node=>{const dx=point.x-node.x,dy=point.y-node.y;return dx*dx+dy*dy<kill2}));
+      state.iteration++;
+      if(!state.points.length||state.iteration>=260)state.running=false;
+      return true;
+    }
+    const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+    function createStudy(kind,options={}){
+      const seed=Number(options.seed)||73,density=clamp(Number(options.density)||55,1,100),spread=clamp(Number(options.spread)||55,1,100),detail=clamp(Number(options.detail)||55,1,100),rng=mulberry32(seed);
+      const s={kind,seed,density,spread,detail,rng,iteration:0,running:true,data:[]};
+      if(kind==='colonization'||kind==='venation'){
+        const c=createColony({seed,pointCount:Math.round(320+density*10),influence:45+spread*1.45,kill:5+detail*.14});c.step=5.5;
+        s.data=c;
+        if(kind==='venation')prepareLeaf(s);else crown(s);
+      }else if(kind==='selforg'){
+        s.data={nodes:[{x:450,y:570,parent:-1,angle:-Math.PI/2,depth:0}],tips:[0],lightCompetition:true};
+      }else if(kind==='reaction'){
+        const w=120,h=120,a=new Float64Array(w*h).fill(1),b=new Float64Array(w*h);
+        const spots=[[31,55],[52,46],[66,72],[74,50],[47,86],[63,27],[50,65],[87,73]];
+        for(let [cx,cy] of spots){
+          if(seed!==73){cx=8+Math.floor(rng()*104);cy=8+Math.floor(rng()*104)}
+          for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++)if(x*x+y*y<21){const i=(cy+y)*w+cx+x;a[i]=.50;b[i]=.255}
+        }
+        s.data={a,b,w,h,na:a.slice(),nb:b.slice()};
+      }else if(kind==='dla'){
+        s.data=createFernDLA(s);
+      }else if(kind==='lsystem'){
+        s.data=fernStudy(s);
+      }else if(kind==='phyllotaxis'){
+        s.data={points:[]};
+      }else if(kind==='physarum'){
+        const agents=[];for(let i=0;i<Math.round(205+density*3.1);i++){const a=rng()*Math.PI*2,r=20+rng()*35;agents.push({x:450+Math.cos(a)*r,y:300+Math.sin(a)*r,a})}
+        const food=[],stations=seed===73?5:4+seed%4;
+        for(let i=0;i<stations;i++){
+          const a=i*Math.PI*2/stations+.3+(seed===73?0:(rng()-.5)*.45);
+          const reach=seed===73?1:.69+.31*rng();
+          food.push({x:450+Math.cos(a)*(120+spread*2.4)*reach,y:300+Math.sin(a)*Math.min(240,100+spread*1.7)*reach})
+        }
+        s.data={agents,food,trails:[]};
+      }else if(kind==='neuralca'){
+        s.data=petalDomain(s);
+      }else if(kind==='gca'){
+        s.data=boneDomain(s);
+      }else if(kind==='mountain'){
+        s.data=reliefStudy(s);
+      }else throw Error('Unknown study '+kind);
+      return s;
+    }
+    function advanceStudy(s){
+      if(!s.running)return false;const d=s.data,r=s.rng;
+      if(s.kind==='venation')return leafStep(s);
+      if(s.kind==='colonization'){
+        const before=d.nodes.length;advanceColony(d);s.iteration=d.iteration;s.running=d.running;
+        for(let i=before;i<d.nodes.length;i++)d.nodes[i].born=s.iteration;
+        return d.nodes.length!==before;
+      }
+      if(s.kind==='selforg'){
+        growBudRound(s);
+      }else if(s.kind==='reaction'){
+        const {w,h,a,b,na,nb}=d,F=.035+(s.density-55)*.00025,K=.060+(s.spread-55)*.00011,D=.08+(s.detail-55)*.0005;
+        for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+          const i=y*w+x,l=x?i-1:i+w-1,r=x<w-1?i+1:i-w+1,u=y?i-w:i+w*(h-1),v=y<h-1?i+w:i-w*(h-1),q=a[i]*b[i]*b[i];
+          na[i]=a[i]+.16*(a[v]+a[u]+a[r]+a[l]-4*a[i])-q+F*(1-a[i]);
+          nb[i]=b[i]+D*(b[v]+b[u]+b[r]+b[l]-4*b[i])+q-(F+K)*b[i]
+        }
+        d.a=na;d.b=nb;d.na=a;d.nb=b;s.running=s.iteration<2124;
+      }else if(s.kind==='dla'){
+        crystalStep(s);
+      }else if(s.kind==='lsystem'){
+        while(d.visible<d.segments.length&&d.segments[d.visible].born<=s.iteration)d.visible++;
+        s.running=s.iteration<d.segments.at(-1).born+3;
+      }else if(s.kind==='phyllotaxis'){
+        addPrimordium(s);
+      }else if(s.kind==='physarum'){
+        senseTrails(s);
+      }else if(s.kind==='neuralca'){
+        const {w,h,cells,target}=d,next=cells.slice(),age=d.age.slice(),chance=.30+s.density*.0029;
+        for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;if(cells[i]){age[i]=Math.min(255,age[i]+4);continue}if(!target[i])continue;
+          let neighbors=0;for(let yy=-1;yy<=1;yy++)for(let xx=-1;xx<=1;xx++)if(cells[i+yy*w+xx])neighbors++;
+          const gx=cells[i-w+1]+2*cells[i+1]+cells[i+w+1]-cells[i-w-1]-2*cells[i-1]-cells[i+w-1];
+          const gy=cells[i+w+1]+2*cells[i+w]+cells[i+w-1]-cells[i-w-1]-2*cells[i-w]-cells[i-w+1];
+          if(neighbors&&r()<chance*(.65+.11*Math.hypot(gx,gy))){next[i]=1;age[i]=1}
+        }
+        if(s.iteration===64||s.iteration===123){const occupied=[];for(let i=0;i<next.length;i++)if(next[i]&&target[i]&&Math.hypot(i%w-90,Math.floor(i/w)-60)>18)occupied.push(i);
+          if(occupied.length){const chosen=occupied[Math.floor(r()*occupied.length)],cx=chosen%w,cy=Math.floor(chosen/w),radius=10+Math.floor(s.detail/12);
+            for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++)if(Math.hypot(x-cx,y-cy)<radius){next[y*w+x]=0;age[y*w+x]=0}d.damageEvents++;d.wound={x:cx*5+2.5,y:cy*5+2.5,r:radius*5,step:s.iteration+1}}
+        }
+        d.cells=next;d.age=age;s.running=s.iteration<176;
+      }else if(s.kind==='gca'){
+        advanceVoxels(s);
+      }else if(s.kind==='mountain'){
+        s.running=s.iteration<299;
+      }
+      s.iteration++;return true;
+    }
+    function studySignature(s){const d=s.data;if(s.kind==='colonization'||s.kind==='venation')return JSON.stringify([d.nodes.length,d.points.length,d.nodes.at(-1),d.points[0]]);
+      if(s.kind==='mountain')return JSON.stringify([s.iteration,s.seed,d.levels,d.terrace,d.gamma,d.scale]);
+      if(s.kind==='dla')return JSON.stringify([s.iteration,d.order,d.events.map(h=>h.e)]);
+      if(s.kind==='reaction')return JSON.stringify([s.iteration,d.b.reduce((sum,v,i)=>sum+v*(i%97+1),0).toFixed(4)]);
+      if(s.kind==='neuralca')return JSON.stringify([s.iteration,d.cells.reduce((sum,v,i)=>sum+v*(i%97+1),0),d.damageEvents]);
+      return JSON.stringify([s.iteration,d.nodes?.length,d.nodes?.at(-1),d.points?.length,d.points?.at(-1),d.visible??d.segments?.length,d.segments?.[Math.max(0,(d.visible||1)-1)],d.trails?.length,d.trails?.at(-1),d.cells?.size,d.agents?.[0],d.food?.[0]]);
+    }
+  </script>
+  <script>
+    const graphPalettes={
+      light:{bg:'#f5f5f3',solid:'#595955',strong:'#141413',voxelTop:'#d9d9d9',voxelLeft:'#858582',voxelRight:'#242423'},
+      dark:{bg:'#171716',solid:'#b4b4b1',strong:'#f5f5f1',voxelTop:'#eee',voxelLeft:'#92928d',voxelRight:'#4f4f4c'}
+    };
+    let currentTheme='light';try{const stored=localStorage.getItem('growth-atlas-theme');if(stored==='dark'||stored==='light')currentTheme=stored}catch{}
+    document.documentElement.dataset.theme=currentTheme;let drawingColors=graphPalettes[currentTheme];
+
+    const studySelect=document.getElementById('study-select');
+    studySelect.innerHTML=archive.map((item,i)=>`<option value="${item.id}">${String(i+1).padStart(2,'0')} · ${item.name}</option>`).join('');
+    const canvas=document.getElementById('growth-canvas'),ctx=canvas.getContext('2d');
+    const count=document.getElementById('point-count'),influence=document.getElementById('influence'),kill=document.getElementById('kill'),speed=document.getElementById('speed'),seedInput=document.getElementById('seed-input');
+    const labels={
+      venation:['生长素点密度','感应范围','脉端消除距离'],colonization:['吸引点密度','感应范围','吸引点消除距离'],selforg:['侧芽萌发','光向 · 左至右','顶端优势'],
+      reaction:['供给率 F','移除率 k','V 扩散系数'],dla:['投放密度','游走范围','附着概率（%）'],lsystem:['重写层级','分枝角度','枝长衰减'],
+      phyllotaxis:['抑制范围 · 大至小','发生环半径','径向移动'],physarum:['粒子数量','食物点范围','探索扰动'],neuralca:['局部生长概率','生长边界','生长曲率与损伤尺度'],mountain:['等高线密度','灰度曲线','浮雕高度'],gca:['体素增生概率','外壳尺度','孔道纵深']
+    };
+    const caveat={mountain:'从原件正面反采样。新形态只改变浮雕的高低，保留孔位和外廓。',dla:'以定稿网面为边界，模拟粒子在枝路上的随机游走与附着。最后的回接属于设计加工。',neuralca:'启发式局部随机规则；不含论文训练所得的神经网络权重。',gca:'启发式三维体素增减；不含论文训练所得的生成模型。'};
+    const warmup={venation:5,colonization:4,selforg:1,reaction:25,dla:10,lsystem:3,phyllotaxis:4,physarum:10,neuralca:3,gca:4,mountain:10};
+    const pace={venation:310,colonization:325,selforg:1530,reaction:23,dla:210,lsystem:420,phyllotaxis:150,physarum:68,neuralca:178,gca:409,mountain:189};
+    const motionPref=matchMedia('(prefers-reduced-motion: reduce)');
+    let runEpoch=0;
+    let selectedId='colonization',state,playing=true,last=0,accumulated=0,sliderTimer=0,activeHistory=-1;
+    const sessionsById=new Map();
+    const historyById=new Map(archive.map(item=>[item.id,[]]));
+    function currentHistory(){return historyById.get(selectedId)}
+    function renderHistory(){const entries=currentHistory();document.getElementById('history-count').textContent=entries.length+' / 5';
+      document.getElementById('history-list').innerHTML=entries.length?entries.map((entry,i)=>`<button type="button" class="history-item${activeHistory===i?' active':''}" data-history-index="${i}" aria-label="载入${entry.id}的第${i+1}个历史版本，种子${entry.seed}"><img src="${entry.thumb}" alt="种子 ${entry.seed} 的生成缩略图"><span>种子 ${entry.seed}<br>迭代 ${entry.iteration}</span></button>`).join(''):'<p class="history-empty">此算法暂无历史图。生长结束时自动保存，也可点击“保存当前版本”。</p>';
+      window.productUI?.sync();
+    }
+    function saveCurrent(){const entries=currentHistory(),signature=studySignature(state);if(entries[0]?.signature===signature&&entries[0].seed===state.seed)return;
+      entries.unshift({id:selectedId,seed:state.seed,density:state.density,spread:state.spread,detail:state.detail,iteration:state.iteration,thumb:canvas.toDataURL('image/png'),signature});
+      if(entries.length>5)entries.length=5;activeHistory=0;renderHistory();
+    }
+    function restoreHistory(index){runEpoch++;clearTimeout(sliderTimer);const entry=currentHistory()[index];if(!entry)return;
+      count.value=entry.density;influence.value=entry.spread;kill.value=entry.detail;seedInput.value=entry.seed;
+      [[count,'count-value'],[influence,'influence-value'],[kill,'kill-value']].forEach(([input,id])=>document.getElementById(id).textContent=input.value);
+      state=createStudy(selectedId,entry);for(let i=0;i<entry.iteration&&state.running;i++)advanceStudy(state);
+      activeHistory=index;playing=false;accumulated=0;update();render();renderHistory();
+    }
+    function settings(){return {seed:Number(seedInput.value)||73,density:Number(count.value),spread:Number(influence.value),detail:Number(kill.value)}}
+    function render(){drawStudy(ctx,state)}
+    function update(){
+      const d=state.data;window.drawProjection?.(state);window.syncStep?.(state);
+      document.getElementById('stat-nodes').textContent=d.levels??d.attached??d.agents?.length??d.b?.length??d.nodes?.length??d.points?.length??d.visible??d.segments?.length??d.trails?.length??(d.cells instanceof Set?d.cells.size:d.cells?.reduce((a,b)=>a+b,0))??0;
+      document.getElementById('stat-points').textContent=(selectedId==='colonization'||selectedId==='venation')?d.points.length:selectedId==='neuralca'?d.damageEvents+' 次':state.density+' / '+state.spread+' / '+state.detail;
+      document.getElementById('stat-seed').textContent=state.seed;
+      document.getElementById('run-status').textContent=!state.running?(state.kind==='mountain'?'采样完成':'生长结束'):playing?(state.kind==='mountain'?'逐层还原':'正在生长'):'已暂停';
+      document.getElementById('seed-button').hidden=!state.running;document.getElementById('play-button').textContent=!state.running?(state.kind==='mountain'?'生成变体':'重新生长'):playing?'暂停':'继续';window.productUI?.sync();
+    }
+    function reset(auto=true){
+      clearTimeout(sliderTimer);runEpoch++;last=0;window.resetProjection?.();
+      state=createStudy(selectedId,settings());for(let i=0;i<warmup[selectedId]&&state.running;i++)advanceStudy(state);playing=(auto===true||!motionPref.matches)&&state.running;accumulated=0;activeHistory=-1;update();render();renderHistory();if(!state.running)saveCurrent()}
+    function selectStudy(id){
+      clearTimeout(sliderTimer);
+      const index=archive.findIndex(item=>item.id===id);if(index<0)return;
+      runEpoch++;last=0;if(state)sessionsById.set(selectedId,{state,playing,activeHistory,speed:Number(speed.value)});
+      const item=archive[index];selectedId=id;studySelect.value=id;
+      document.getElementById('source-nav').href='references.html#ref-'+String(index+1).padStart(2,'0');
+      const title=seriesTitle(item,String(index+1).padStart(2,'0'),'h1');
+      title.querySelector('h1').id='lab-title';
+      document.querySelector('#laboratory .study-heading').replaceChildren(title);
+      document.getElementById('lab-description').textContent=studyNotes[id].text;
+      document.getElementById('lab-materials').innerHTML=`<a href="${item.url}" target="_blank" rel="noopener noreferrer">[${String(index+1).padStart(2,'0')}] 核心论文</a><a href="${studyNotes[id].url}" target="_blank" rel="noopener noreferrer">[R${String(index+1).padStart(2,'0')}] ${studyNotes[id].related}</a>`;
+      ['density-label','spread-label','detail-label'].forEach((key,i)=>document.getElementById(key).textContent=labels[id][i]);
+      document.getElementById('current-source').href=item.url;document.getElementById('current-source').textContent=item.source+' ';
+      document.getElementById('method-caveat').textContent=(caveat[id]||'此演示为研究机制的简化转译。')+' 导出 PNG 不含可打印三维网格。';
+      document.getElementById("stat-count-label").firstChild.nodeValue=({dla:"已占节点 ",reaction:"采样格 ",physarum:"粒子 ",selforg:"枝节点 ",phyllotaxis:"原基 ",gca:"体素 ",mountain:"等高层 "})[id]||"结构单元 ";document.getElementById('stat-extra-title').textContent=(id==='venation'||id==='colonization')?'剩余吸引点 ':id==='neuralca'?'再生事件 ':'参数组合 ';
+      const saved=sessionsById.get(id);
+      if(saved){state=saved.state;playing=saved.playing;activeHistory=saved.activeHistory;count.value=state.density;influence.value=state.spread;kill.value=state.detail;seedInput.value=state.seed;speed.value=saved.speed;accumulated=0;if(!state.running&&!motionPref.matches)reset();else{update();render();renderHistory()}}
+      else{count.value=55;influence.value=55;kill.value=55;seedInput.value=73;speed.value=3;reset(false)}
+      window.showJewelry?.(id==='reaction'?'bangle':id);
+      [[count,'count-value'],[influence,'influence-value'],[kill,'kill-value'],[speed,'speed-value']].forEach(([input,key])=>document.getElementById(key).textContent=input.value);
+    }
+    studySelect.addEventListener('change',()=>selectStudy(studySelect.value));
+    [[count,'count-value'],[influence,'influence-value'],[kill,'kill-value']].forEach(([input,id])=>input.addEventListener('input',()=>{document.getElementById(id).textContent=input.value;clearTimeout(sliderTimer);sliderTimer=setTimeout(reset,80)}));
+    speed.addEventListener('input',()=>document.getElementById('speed-value').textContent=speed.value);
+    // A new specimen rebuilds the simulation, while replay keeps the exact
+    // selected seed. Never draw a recent seed or the same form family twice.
+    function newStudy(){
+      const recent=new Set(currentHistory().map(entry=>entry.seed));
+      let next=1+Math.floor(Math.random()*999999);
+      while(next%5===state.seed%5||recent.has(next))next=next%999999+1;
+      seedInput.value=next;
+      window.restartModel?.();reset();
+    }
+    document.getElementById('play-button').addEventListener('click',()=>{if(!state.running){newStudy();return}playing=!playing;last=0;update();render()});
+    document.getElementById('step-button').addEventListener('click',()=>{playing=false;if(!state.running){state=createStudy(selectedId,settings());accumulated=0}const before=state.running;advanceStudy(state);activeHistory=-1;update();render();if(before&&!state.running)saveCurrent()});
+    document.getElementById('reset-button').addEventListener('click',()=>reset());
+    document.getElementById('replay').addEventListener('click',()=>{seedInput.value=state.seed;window.restartModel?.();reset()});
+    document.getElementById('seed-button').addEventListener('click',newStudy);
+    document.getElementById('apply-seed').addEventListener('click',()=>reset());
+    document.getElementById('save-button').addEventListener('click',()=>{playing=false;update();saveCurrent()});
+    document.getElementById('history-list').addEventListener('click',event=>{const button=event.target.closest?.('button[data-history-index]');if(button)restoreHistory(Number(button.dataset.historyIndex))});
+    document.getElementById('export-button').addEventListener('click',()=>{const link=document.createElement('a');link.href=canvas.toDataURL('image/png');link.download=`growth-atlas-${selectedId}-seed-${state.seed}.png`;document.body.appendChild(link);link.click();link.remove()});
+    document.getElementById('site-header').addEventListener('click',event=>{if(!event.target.closest?.('a,button,select,input,summary'))window.scrollTo({top:0,behavior:'smooth'})});
+    function frame(time){
+      requestAnimationFrame(frame);
+      const dt=last?Math.min(120,time-last):0;last=time;
+      if(!playing||!state.running||document.hidden)return;
+      accumulated+=dt;
+      const interval=pace[state.kind]/Number(speed.value);
+      let steps=0;
+      while(accumulated>=interval&&steps<12&&state.running){
+        advanceStudy(state);accumulated-=interval;steps++;
+      }
+      if(steps){
+        if(!state.running)playing=false;
+        update();
+      }
+      if(steps||['dla','selforg','lsystem','gca','venation','colonization'].includes(state.kind))
+        render(playing?Math.min(1,accumulated/interval):1);
+      if(steps&&!state.running)saveCurrent();
+    }
+    document.addEventListener('visibilitychange',()=>{last=0;if(!document.hidden){update();render()}});
+    let toastTimer;function showToast(message){const toast=document.getElementById('status-toast');toast.textContent=message;toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.hidden=true,2600)}
+    function syncThemeButton(){const toggle=document.getElementById('theme-toggle');toggle.dataset.theme=currentTheme;toggle.setAttribute('aria-pressed',String(currentTheme==='dark'));toggle.setAttribute('aria-label',currentTheme==='dark'?'切换到浅色主题':'切换到深色主题');toggle.title=toggle.getAttribute('aria-label')}
+    const broochViewer=document.getElementById('brooch-viewer');
+    function syncViewerTheme(frame){frame?.contentWindow?.postMessage({type:'wenjian-theme',theme:currentTheme},'*')}
+    broochViewer.addEventListener('load',()=>syncViewerTheme(broochViewer));
+    syncViewerTheme(broochViewer);
+    document.getElementById('theme-toggle').addEventListener('click',()=>{currentTheme=currentTheme==='light'?'dark':'light';document.documentElement.dataset.theme=currentTheme;syncViewerTheme(broochViewer);syncViewerTheme(document.getElementById('edition-jewel'));drawingColors=graphPalettes[currentTheme];try{localStorage.setItem('growth-atlas-theme',currentTheme)}catch{}syncThemeButton();render()});
+    document.getElementById('export-concept-copy')?.addEventListener('click',()=>{
+      const image=window.selectedJewel;if(!image)return;
+      const link=document.createElement('a');
+      link.href=image.src;link.download=image.title+'-正面.png';link.click();
+    });
+    if(location.hash==='#manufacture')location.replace('manufacture.html');
+    document.querySelectorAll('.action-menu').forEach(menu=>{menu.addEventListener('click',event=>{if(event.target.closest('button')){menu.open=false;menu.querySelector('summary').focus({preventScroll:true})}})});
+    document.addEventListener('click',event=>{document.querySelectorAll('.action-menu[open]').forEach(menu=>{if(!menu.contains(event.target))menu.open=false});const link=event.target.closest('a[href^="#ref-"]');if(link){const target=document.getElementById(link.getAttribute('href').slice(1));const detail=target?.querySelector('.reference-detail');if(detail)detail.open=true}});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')document.querySelectorAll('.action-menu[open]').forEach(menu=>{menu.open=false;menu.querySelector('summary').focus({preventScroll:true})})});
+    document.getElementById('save-button').addEventListener('click',()=>showToast('当前版本已保存至会话历史'));
+    const requestedStudy=new URLSearchParams(location.search).get('study');
+    if(location.hash==='#case')location.replace('archive.html'+location.search);
+    syncThemeButton();selectStudy(archive.some(a=>a.id===requestedStudy)?requestedStudy:'colonization');
+    if(/^#ref-/.test(location.hash)||location.hash==='#references')location.replace('references.html'+(location.hash==='#references'?'':location.hash));
+    requestAnimationFrame(frame);
+  </script>
+  <script src="assets/jewelry-library.js?v=48"></script>
+  <script src="assets/studio.js?v=46"></script><script src="assets/vendor/three-0.180.0.min.js"></script><script src="assets/mesh-lab.js?v=48"></script><script src="assets/projection.js?v=28"></script><script src="assets/product-ui.js?v=48"></script>
+  <script src="assets/neck-scale.js?v=1"></script>
+  <script src="assets/wearing.js?v=8"></script>
+</body>
+</html>
+
+
+
+
+
+
+

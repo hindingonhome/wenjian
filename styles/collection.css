@@ -1,0 +1,39 @@
+#manufacture,#print-studies{scroll-margin-top:90px;padding-top:52px}
+#manufacture{padding-bottom:64px}
+#manufacture [hidden]{display:none}
+.fab-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;padding:24px 0;border-top:1px solid var(--line)}
+.fab-info h3{font-size:clamp(21px,2.2vw,32px);margin:0}
+.fab-info p{margin:12px 0;line-height:1.75}
+.fab-info .print-status{font-size:13px}
+#manufacture .piece-views{max-width:none}
+#manufacture .piece-views img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#f0f2f5}
+#manufacture .print-links a,.print-copy .archive-link{padding:9px 15px;background:var(--selected);border-radius:24px;display:inline-flex;align-items:center}
+.print-copy .print-links{align-items:center;margin-top:16px}
+#manufacture .section-head>a{color:var(--accent)}
+@media(max-width:940px){
+ .nav>a[href="#manufacture"]{display:none}
+ .nav>#archive-nav{display:inline-flex;white-space:nowrap;padding:4px;font-size:12px}
+ .nav>#source-nav{font-size:12px}
+ .header-tools .algorithm-menu>summary>span:first-child{display:none}
+ .header-tools .algorithm-menu>summary{padding-inline:8px}
+ .nav .algorithm-menu summary strong{max-width:19vw}
+ .header-tools .nav{flex-wrap:nowrap}
+}
+@media(max-width:740px){
+ .fab-layout{grid-template-columns:1fr;gap:10px}
+ #manufacture,#print-studies{padding-top:30px}
+ #manufacture .section-head{align-items:start}
+ #manufacture .section-head>a{font-size:13px}
+}
+@media(max-width:410px){.brand>span:not(.brand-mark){display:none}.header-tools{gap:4px}.header-tools .nav{gap:2px}.nav>#source-nav,.nav>#archive-nav{padding:2px;font-size:11px}}
+@media(max-width:360px){.nav .algorithm-menu summary strong{max-width:15vw}}
+@media(max-width:940px){
+ .header-tools .nav>a#jewel-nav,.header-tools .nav>a#source-nav,.header-tools .nav>a#archive-nav{display:inline-flex;white-space:nowrap;font-size:13px;align-items:center;padding:4px;gap:0}
+}
+@media(max-width:600px){
+ .header-tools .nav>a span{display:none}
+ .header-tools .nav,.header-tools{gap:3px}
+ .brand>span:not(.brand-mark){display:none}
+}
+@media(max-width:360px){.header-tools .nav>a:is(#source-nav,#jewel-nav,#archive-nav){padding:2px;font-size:12px}}
+

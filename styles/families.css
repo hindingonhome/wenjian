@@ -1,0 +1,113 @@
+/* One system per row, aligned to a common image grid. */
+:is(#print-studies,#wearing){
+ --gutter:clamp(8px,.64vw,14px);
+ --rail:clamp(228px,19%,310px);
+ background:var(--paper);
+ padding-bottom:clamp(24px,3vw,54px);
+}
+#print-studies #print-options{display:grid;gap:var(--gutter);padding:0;overflow:visible;margin:0}
+.family{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:clamp(18px,1.7vw,34px);align-items:stretch}
+.family-note{padding:12px 0 20px;border-top:1px solid var(--line)}
+.family-works{display:grid;gap:var(--gutter);grid-template-columns:repeat(4,minmax(0,1fr))}
+.family:not([data-family=mountain]) .plate-tile:nth-child(4){display:none!important}
+#print-studies #print-options .plate-tile{
+ display:block;position:relative;aspect-ratio:4/3;min-width:0;min-height:100%;width:100%;overflow:hidden;
+ isolation:isolate;contain:paint;border:none;padding:0;margin:0;background:var(--photo-paper);color:#111;cursor:zoom-in;
+ text-align:left;font-weight:400;outline-offset:-4px
+}
+.plate-tile img{
+ display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+ transform:translate(var(--dx),var(--dy)) scale(var(--zoom));transition:scale .5s cubic-bezier(.22,.61,.36,1)
+}
+.plate-tile.close-study img{object-fit:cover}
+.plate-tile span{position:absolute;bottom:0;left:0;padding:6px 9px;line-height:1.4;font-size:12px;background:color-mix(in srgb,var(--photo-paper) 90%,transparent);transition:opacity .2s}
+.plate-tile.extra-shot span{opacity:0}
+.plate-tile.growth-work span{font-size:11px;color:#515151}
+.plate-tile:is(:hover,:focus-visible) img{scale:1.055}
+.plate-tile:is(:hover,:focus-visible) span{opacity:1}
+.plate-tile.in-flight img,.plate-tile.in-flight span{visibility:hidden}
+#print-studies #print-options .plate-tile:focus-visible{outline:1px solid #333}
+@media(min-width:1650px){
+ :is(#print-studies,#wearing){width:94vw;margin-inline:calc(50% - 47vw);--rail:clamp(254px,16.5vw,375px)}
+}
+@media(min-width:1750px){
+ .family:not([data-family=mountain]) .family-works{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .family:not([data-family=mountain]) .plate-tile:nth-child(4){display:block!important}
+}
+@media(min-width:741px) and (max-width:1090px){
+ :is(#print-studies,#wearing){--rail:195px}
+ .family-note{padding:7px 0 10px}
+ .family-works{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .family-works .plate-tile:nth-child(3).extra-shot{display:none!important}
+ .family[data-family=reaction] .family-works{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:740px){
+ #print-studies #print-options{gap:30px}
+ .family{display:block}.family-note{padding:9px 0 12px}
+ .family-works{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .plate-tile span{font-size:11px;padding:4px 7px}
+}
+/* Inline enlargement. The selected image takes over the larger grid cell. */
+.family{position:relative;overflow-anchor:none}
+#work-focus[hidden],#work-focus .print-work[hidden],#print-studies #print-options .plate-tile.enlarged{display:none!important}
+#work-focus:not([hidden]),#work-focus .print-work:not([hidden]){display:contents}
+.family.unfolded{
+ --height:clamp(415px,35vw,555px);
+ --rail-height:calc((var(--height) - 2 * var(--gutter))/3);
+ grid-template-columns:var(--rail) minmax(0,1fr) minmax(135px,17%);
+ grid-template-rows:auto 1fr;gap:0 var(--gutter);min-height:0;
+}
+.family.unfolded .family-note{grid-area:1 / 1;padding:0 8px 12px 0}
+.family.unfolded .family-note strong{line-height:36px;padding-right:54px}
+.family.unfolded .family-note h3{margin-top:0}
+.family.unfolded .family-works{grid-area:1 / 3 / 3;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;min-width:0;min-height:0}
+#print-studies #print-options .unfolded .plate-tile{aspect-ratio:auto;min-height:0;height:100%;transform-origin:top left}
+.plate-tile{transform-origin:top left}
+/* Keep the close action beside the series number, outside every viewer. */
+#work-focus .focus-close{grid-area:1/1;place-self:start end;z-index:1;margin:1px 0 0;height:36px;min-width:48px}
+#print-studies #print-options #work-focus .focus-close{border:0;padding:0 9px;font-size:13px;cursor:pointer;background:transparent;color:var(--ink)}
+#work-focus .focus-close:focus-visible{outline:1px solid var(--muted);outline-offset:-3px}
+#work-focus .focus-close:hover{text-decoration:underline;text-underline-offset:4px}
+#work-focus .print-work iframe{grid-area:1 / 2 / 3;display:block;height:100%;min-height:var(--height);width:100%;min-width:0;border:0;background:var(--canvas);opacity:0;transition:opacity .19s}
+#work-focus.is-ready .print-work iframe{opacity:1}
+#work-focus .print-copy{grid-area:2 / 1;align-self:start;padding:2px 16px 15px 0;border:0}
+#work-focus .print-copy small{display:none}
+#work-focus .print-copy h3{margin:0 0 12px;font-size:clamp(22px,1.6vw,30px)}
+#work-focus .print-copy p{font-size:13px;line-height:1.7;margin-bottom:14px}
+#work-focus .print-copy .print-links{gap:8px 14px;flex-wrap:wrap;font-size:13px}
+#work-focus .piece-specs{font-size:12px;grid-template-columns:5.6em minmax(0,1fr)}
+#work-focus .piece-specs :is(dt,dd){padding:8px 0}
+#work-focus .piece-specs dd{white-space:pre-line;overflow-wrap:anywhere}
+#print-studies #print-options #sun-size{display:flex;flex-wrap:wrap;gap:4px}
+#print-studies #print-options #sun-size[hidden]{display:none!important}
+#print-studies #print-options #sun-size button{font-size:12px;padding:6px 4px;line-height:1.4}
+.moving-plate{position:absolute;z-index:3;overflow:hidden;pointer-events:none;background:var(--photo-paper)}
+.moving-plate img{width:100%;height:100%;object-fit:contain;display:block}
+@media(min-width:1750px){
+ .family.unfolded{grid-template-columns:var(--rail) minmax(0,1fr) minmax(190px,14%)}
+}
+@media(min-width:741px) and (max-width:1090px){
+ .family.unfolded{grid-template-columns:205px minmax(0,1fr) 130px}
+ .family.unfolded .family-works{grid-template-columns:1fr!important}
+ #work-focus .print-copy{padding-right:8px}
+}
+@media(max-width:740px){
+ .family.unfolded{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:8px;--height:clamp(340px,47dvh,440px)}
+ .family.unfolded .family-note{padding:0}
+ #work-focus .print-work iframe{grid-area:2/1;height:var(--height)}
+ .family.unfolded .family-works{grid-area:3/1;grid-template-columns:repeat(3,minmax(0,1fr));height:clamp(80px,22vw,145px)}
+ .family.unfolded .plate-tile span{font-size:10px;padding:1px 4px}
+ #work-focus .print-copy{grid-area:4/1;padding:8px 0 0}
+ #work-focus .print-copy h3{font-size:20px}
+ #work-focus .piece-specs{grid-template-columns:7em minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.plate-tile img,#work-focus .print-work iframe{transition:none}}
+@media(max-width:740px){
+ #site-header .nav #make-nav{display:inline-flex;align-items:center;gap:0;padding:4px;white-space:nowrap;min-height:40px}
+ #site-header .nav #make-nav span{display:none}
+}
+@media(max-width:370px){
+ #site-header .nav #make-nav{padding:2px}
+ #site-header .nav #algorithm-menu-trigger{padding-inline:1px}
+}
+

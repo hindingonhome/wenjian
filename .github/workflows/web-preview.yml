@@ -1,0 +1,25 @@
+name: Package WenJian V2.0
+on:
+  push:
+    tags: ['v2.0']
+permissions:
+  contents: write
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Package and test the website
+        run: |
+          git archive --format=zip -6 --prefix=WenJian-V2.0-Web/ -o WenJian-V2.0-Web.zip HEAD -- index.html manufacture.html archive.html references.html assets styles README.md LICENSE THIRD_PARTY_LICENSE.txt
+          unzip -tq WenJian-V2.0-Web.zip
+          sha256sum WenJian-V2.0-Web.zip
+      - name: Publish one web preview bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v2.0 WenJian-V2.0-Web.zip --prerelease --verify-tag \
+            --title '纹间 WenJian V2.0 · 网页预览版' --notes-file README.md

@@ -1,0 +1,52 @@
+/* Live sculpture is a separate XYZ translation; the original 2D experiment is preserved. */
+(()=>{
+ const T=window.WenJianTHREE,engine=window.WenJianColony3D,byId=id=>document.getElementById(id),figure=document.querySelector('.case-image'),image=byId('case-image');
+ const stage=document.createElement('div');stage.id='case-live3d';stage.hidden=true;stage.innerHTML='<div class="sculpture-badge">LIVE / HYBRID FORM</div><div class="sculpture-surface" role="img" aria-label="可拖动旋转的空间殖民与 Gyroid 孔隙曲面混合雕塑"></div><div class="sculpture-toolbar"><span id="sculpture-state" aria-live="off">准备生长</span><div><button id="sculpture-play" type="button">暂停生长</button><button id="sculpture-replay" type="button">重播</button><button id="sculpture-home" type="button">复位视角</button><button id="sculpture-export" type="button">保存画面 PNG</button></div></div><p class="sculpture-hint">拖动旋转 · 滚轮缩放 · 成形后进入下一轮生长</p>';figure.insertBefore(stage,image);
+ const mode=document.createElement('div');mode.className='sculpture-mode';mode.hidden=true;mode.innerHTML='<button type="button" data-mode="live" aria-pressed="true">动态三维</button><button type="button" data-mode="reference" aria-pressed="false">AI 首饰参考</button>';figure.insertBefore(mode,stage);
+ let renderer,scene,camera,sculpture,branches,joints,material,branchMaterial,env,model,key='',round=0,elapsed=0,running=!matchMedia('(prefers-reduced-motion: reduce)').matches,live=true,visible=false,last=0,drag=null,yaw=.35,pitch=.08,distance=5.4,disposed=false,failed=false;let base={};
+ const surface=stage.querySelector('.sculpture-surface'),status=byId('sculpture-state'),progressDuration=16,cycleDuration=23;
+ function init(){if(renderer||failed)return;try{renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setClearColor(0x000000,0);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;surface.append(renderer.domElement);scene=new T.Scene();camera=new T.PerspectiveCamera(35,1,.1,40);sculpture=new T.Group();scene.add(sculpture);
+ const studio=new T.Scene();studio.background=new T.Color(0x242a34);const room=new T.Mesh(new T.BoxGeometry(12,12,12),new T.MeshBasicMaterial({color:0x171d27,side:T.BackSide}));studio.add(room);for(const [x,y,z,sx,sy,intensity]of [[-3,3,3,2,6,7],[3,1,2,2,5,4],[0,4,-2,5,2,8]]){const panel=new T.Mesh(new T.PlaneGeometry(sx,sy),new T.MeshBasicMaterial({color:new T.Color(intensity,intensity,intensity)}));panel.position.set(x,y,z);panel.lookAt(0,0,0);studio.add(panel)}const pmrem=new T.PMREMGenerator(renderer);env=pmrem.fromScene(studio,.06);scene.environment=env.texture;studio.traverse(o=>{o.geometry?.dispose();if(o.material)o.material.dispose()});pmrem.dispose();
+ material=new T.MeshStandardMaterial({color:0xc4c3be,metalness:.43,roughness:.46,envMapIntensity:.9});
+ branchMaterial=material.clone();
+ const ambient=new T.HemisphereLight(0xe6edf7,0x151922,.65);scene.add(ambient);const light=new T.DirectionalLight(0xfff4df,4.5);light.position.set(-2,5,4);light.castShadow=true;light.shadow.mapSize.set(1024,1024);light.shadow.camera.left=-2;light.shadow.camera.right=2;light.shadow.camera.top=2.5;light.shadow.camera.bottom=-2;light.shadow.normalBias=.025;light.shadow.bias=-.0003;scene.add(light);const rim=new T.DirectionalLight(0x91b8e5,2.1);rim.position.set(3,2,-3);scene.add(rim);
+ const floor=new T.Mesh(new T.PlaneGeometry(200,200),new T.ShadowMaterial({color:0x000000,opacity:.08}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.52;floor.receiveShadow=true;scene.add(floor);
+ 
+ }catch(e){failed=true;stage.hidden=true;image.hidden=false;surface.textContent='三维预览不可用';showToast('当前设备无法启动三维预览，已显示 AI 参考图。')}}
+
+ const growthUniform={value:0},motionUniform={value:0};
+ function growthShader(shader){
+  shader.uniforms.uGrowth=growthUniform;shader.uniforms.uSculptureTime=motionUniform;
+  shader.vertexShader='attribute float stemBirth;uniform float uGrowth;uniform float uSculptureTime;\n'+shader.vertexShader;
+  shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+   float grow=smoothstep(0.,1.,uGrowth);
+   float settle=smoothstep(0.,1.,clamp((uGrowth-stemBirth*.18)/.82,0.,1.));
+   float size=mix(.04,1.,grow)*(.84+.16*settle);
+   vec3 root=vec3(0.,-1.35,0.);
+   transformed=root+(transformed-root)*size;
+   float breathing=sin(uSculptureTime*1.1+position.y*2.8)*.012*smoothstep(.45,1.,uGrowth);
+   transformed+=normal*breathing;
+  `);
+ }
+
+ function generate(){if(!renderer)return;model=engine.generate({...base,seed:base.seed+round*7919});if(branches){sculpture.remove(branches);branches.geometry.dispose();branches.customDepthMaterial?.dispose()}const surface=window.WenJianOrganicSurface.build(model);model.surface={sourceNodes:surface.sourceNodes,triangleCount:surface.triangleCount,version:surface.version};branchMaterial.onBeforeCompile=growthShader;branches=new T.Mesh(surface.geometry,branchMaterial);branches.customDepthMaterial=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking});branches.customDepthMaterial.onBeforeCompile=growthShader;branches.castShadow=true;branches.receiveShadow=false;branches.frustumCulled=false;sculpture.add(branches);elapsed=0;draw(0)}
+ function draw(progress){if(!renderer||!model)return;growthUniform.value=progress;motionUniform.value=elapsed;const fade=elapsed>21?Math.max(0,1-(elapsed-21)/2):1;material.transparent=fade<1;material.opacity=fade;branchMaterial.transparent=fade<1;branchMaterial.opacity=fade;status.textContent=(progress<1?'生长中 '+Math.round(progress*100)+'%':'成形 · 呼吸中')+' · 第 '+(round+1)+' 轮';render()}
+ function render(){if(!renderer||stage.hidden)return;const w=surface.clientWidth,h=surface.clientHeight;if(!w||!h)return;if(renderer.domElement.width!==Math.round(w*renderer.getPixelRatio())||renderer.domElement.height!==Math.round(h*renderer.getPixelRatio()))renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();camera.position.set(Math.sin(yaw)*Math.cos(pitch)*distance,Math.sin(pitch)*distance+.05,Math.cos(yaw)*Math.cos(pitch)*distance);camera.lookAt(0,-.08,0);renderer.render(scene,camera)}
+ function sync(){const active=selectedId==='colonization';mode.hidden=!active;const show=active&&live&&!failed;stage.hidden=!show;image.hidden=show;figure.classList.toggle('has-live-sculpture',show);figure.querySelector('.concept-view-controls').hidden=show;if(!active){document.querySelector('.case-meta dd:last-child').textContent='AI 生成的首饰概念预览；三张固定视角模拟有限转向。不是参数生成的网格，壁厚、连接和佩戴结构尚未验证。';return;}
+ if(show){init();if(failed){sync();return}const next=[state.seed,state.density,state.spread,state.detail].join('/');if(next!==key){key=next;base={seed:state.seed,density:state.density,spread:state.spread,detail:state.detail};round=0;generate()}}
+ byId('case-mechanism').textContent=show?'空间殖民生长时序 × Gyroid 孔隙曲面':'Space colonization / 空间殖民';if(show)byId('case-citation').innerHTML='[02] Runions 等 · 空间殖民；曲面参考：<a href="https://ntrs.nasa.gov/citations/19700020472" target="_blank" rel="noopener noreferrer">Schoen · NASA TN D-5541 (1970)</a>';else byId('case-citation').textContent='[02] '+archive.find(item=>item.id==='colonization').source;byId('case-title').textContent=show?'空间殖民 × 孔隙曲面':'空间殖民 · AI 首饰参考';
+ byId('case-description').textContent=show?'吸引点分布在具有前后起伏的扇形生长域中，枝梢汇总邻近方向并延伸，接近的点随之移除。空间殖民的生长时序与参数用于驱动形态展开，连续孔隙来自 Gyroid 曲面与不对称体量的融合。它是混合概念试样，不是论文直接生成的分枝模型。可旋转观察前后贯通的孔洞，成形后进入下一轮。':'这张预生成首饰图供造型参考；拖动可在三个固定视角间切换。';
+ document.querySelector('.case-meta dd:last-child').textContent=show?'实时三维机制转译 · 银灰材质预览；循环序列可由种子复现。混合造型：空间殖民时序 × Gyroid 孔隙曲面；非原论文直接输出，未进行制造或打印检查。':'预生成 AI 首饰概念图，非实时三维网格。';
+ byId('case-caption').textContent=show?'空间殖民 × Gyroid · 混合造型试样 · 非打印文件':'AI 首饰概念参考 · 三张固定视角';
+ byId('sculpture-play').textContent=running?'暂停生长':'继续生长';
+ }
+ mode.addEventListener('click',e=>{const button=e.target.closest('[data-mode]');if(!button)return;live=button.dataset.mode==='live';mode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));sync();render()});
+ byId('sculpture-play').addEventListener('click',()=>{running=!running;sync()});byId('sculpture-replay').addEventListener('click',()=>{elapsed=0;running=true;sync();draw(0)});byId('sculpture-home').addEventListener('click',()=>{yaw=.35;pitch=.08;distance=5.4;render()});byId('sculpture-export').addEventListener('click',()=>{render();const output=document.createElement('canvas');output.width=renderer.domElement.width;output.height=renderer.domElement.height;const context=output.getContext('2d');context.fillStyle=getComputedStyle(stage).backgroundColor;context.fillRect(0,0,output.width,output.height);context.drawImage(renderer.domElement,0,0);const a=document.createElement('a');a.href=output.toDataURL('image/png');a.download='wenjian-colony3d-seed-'+model.seed+'-round-'+(round+1)+'.png';a.click()});
+ surface.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};surface.setPointerCapture(e.pointerId)});surface.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag.x)*.008;pitch=T.MathUtils.clamp(pitch+(e.clientY-drag.y)*.006,-.65,.8);drag={x:e.clientX,y:e.clientY};render()});for(const event of ['pointerup','pointercancel','lostpointercapture'])surface.addEventListener(event,()=>drag=null);surface.addEventListener('wheel',e=>{e.preventDefault();distance=T.MathUtils.clamp(distance+e.deltaY*.004,3.5,8);render()},{passive:false});
+ new ResizeObserver(()=>render()).observe(surface);new IntersectionObserver(entries=>{visible=entries[0].isIntersecting},{rootMargin:'150px'}).observe(stage);
+ const originalSync=window.productUI.sync;window.productUI.sync=()=>{originalSync();sync()};
+ const originalSelect=selectStudy;selectStudy=id=>{originalSelect(id);sync()};
+ function tick(now){const dt=Math.min(.06,(now-last)/1000||0);last=now;if(visible&&!stage.hidden&&!document.hidden&&renderer){if(running){elapsed+=dt;if(elapsed>=cycleDuration){round++;generate()}draw(Math.min(1,elapsed/progressDuration))}else render()}requestAnimationFrame(tick)}
+ window.case3D={sync,status:()=>({ready:!!renderer,failed,triangles:branches?.geometry.index?.count/3,seed:model?.seed,nodes:model?.nodes.length,round,progress:Math.min(1,elapsed/progressDuration),running,yaw,pitch,distance}),setProgress:value=>{elapsed=Math.max(0,Math.min(1,value))*progressDuration;draw(value)},render};sync();requestAnimationFrame(tick);
+})();
+

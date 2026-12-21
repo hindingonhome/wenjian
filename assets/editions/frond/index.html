@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>合蕨对戒 · 纹间</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#20211e;background:#f5f5f3;font:13px/1.5 Arial,"Microsoft YaHei",sans-serif;height:100dvh;display:grid;grid-template-rows:auto 1fr auto auto;padding:10px}
+body.dark{color:#eee;background:#232423}button{background:none;color:inherit;font:inherit;border:none;border-bottom:1px solid transparent;padding:6px 4px;cursor:pointer}button[aria-pressed=true]{border-color:currentColor}nav,.states,.split{display:flex;gap:10px;align-items:center;justify-content:center}#stage{min-height:0;position:relative}canvas,.proof,#still{position:absolute;inset:0;width:100%;height:100%;touch-action:none;object-fit:contain}canvas{cursor:grab}.proof{pointer-events:none}#hint,#state{display:none}#move{accent-color:currentColor;width:min(46vw,180px)}.split{font-size:12px;opacity:.84}
+@media(max-width:415px){button{font-size:12px;padding:6px 2px}nav{gap:7px}}
+[hidden]{display:none!important}
+</style><body><div class="states" aria-label="拼合方式"><button id="fern" aria-pressed="true">正合 · 蕨</button><button id="canopy" aria-pressed="false">反合 · 素面</button></div><div id="stage">
+<img alt="合蕨对戒正面" src="Frond-pair-0.png" id="still">
+<canvas aria-label="合蕨对戒三维模型，可拖动旋转"></canvas>
+<svg class="proof" style="filter:drop-shadow(0 0 1px #faf8e9)" id="proof" aria-hidden="true" hidden></svg>
+<span id="state">合拢　/　正面</span><span id="hint" class="stage-hint">正在读取戒圈</span>
+</div>
+<nav aria-label="视角"><button data-cam="0" aria-pressed="true">正面</button><button data-cam="1">斜侧</button><button data-cam="2">侧面</button><button data-cam="3">背面</button><button id="spin" aria-pressed="false">自转</button><button id="guide" aria-pressed="false">叠加枝线</button></nav>
+<div class="split"><button id="open">分开</button><label for="move">合</label><input type="range" min="0" max="100" id="move" value="0" aria-label="两枚戒指的分合"><label for="move">分</label></div>
+<div hidden><span id="tech"></span><span id="idea"></span><svg id="diagram"></svg></div>
+<script src="../../vendor/three-0.180.0.min.js"></script><script src="profiles.js"></script>
+<script src="display.js"></script></body></html>

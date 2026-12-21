@@ -1,7 +1,8 @@
 name: Package WenJian V2.0
 on:
   push:
-    tags: ['v2.0']
+    branches: ['codex/wenjian-v2']
+    paths: ['.github/workflows/web-preview.yml']
 permissions:
   contents: write
 jobs:
@@ -11,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          ref: v2.0
           persist-credentials: false
       - name: Package and test the website
         run: |
@@ -21,5 +23,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if gh release view v2.0 >/dev/null 2>&1; then exit 0; fi
           gh release create v2.0 WenJian-V2.0-Web.zip --prerelease --verify-tag \
             --title '纹间 WenJian V2.0 · 网页预览版' --notes-file README.md
